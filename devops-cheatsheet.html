@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Cheatsheet</title>
+    <style>
+        @media print {
+            @page { margin: 0.5in; }
+            body { padding: 0; }
+            .page-break { page-break-after: always; }
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+            line-height: 1.4;
+            padding: 20px;
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24pt;
+            border-bottom: 3px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 14pt;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            margin-top: 20px;
+            border-radius: 3px;
+        }
+        h3 {
+            font-size: 11pt;
+            color: #0066cc;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        .section {
+            margin-bottom: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 9pt;
+        }
+        th {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            text-align: left;
+            border: 1px solid #ccc;
+            font-weight: bold;
+        }
+        td {
+            padding: 3px 8px;
+            border: 1px solid #ccc;
+            vertical-align: top;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 1px 4px;
+            border-radius: 2px;
+            font-size: 9pt;
+        }
+        .col-command { width: 45%; }
+        .col-desc { width: 55%; }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media print {
+            .two-col { grid-template-columns: 1fr 1fr; }
+        }
+        ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin: 2px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚀 DevOps Cheatsheet</h1>
+
+<div class="section">
+<h2>Git Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>git init</code></td><td>Initialize a new Git repository</td></tr>
+    <tr><td><code>git clone &lt;url&gt;</code></td><td>Clone remote repository</td></tr>
+    <tr><td><code>git status</code></td><td>Check working tree status</td></tr>
+    <tr><td><code>git add &lt;file&gt;</code></td><td>Stage specific file</td></tr>
+    <tr><td><code>git add .</code></td><td>Stage all changed files</td></tr>
+    <tr><td><code>git commit -m "msg"</code></td><td>Commit with message</td></tr>
+    <tr><td><code>git commit -am "msg"</code></td><td>Stage and commit tracked files</td></tr>
+    <tr><td><code>git push</code></td><td>Push to remote repository</td></tr>
+    <tr><td><code>git pull</code></td><td>Fetch and merge from remote</td></tr>
+    <tr><td><code>git fetch</code></td><td>Download objects from remote</td></tr>
+    <tr><td><code>git branch</code></td><td>List branches</td></tr>
+    <tr><td><code>git branch &lt;name&gt;</code></td><td>Create new branch</td></tr>
+    <tr><td><code>git checkout &lt;branch&gt;</code></td><td>Switch to branch</td></tr>
+    <tr><td><code>git checkout -b &lt;name&gt;</code></td><td>Create and switch to new branch</td></tr>
+    <tr><td><code>git merge &lt;branch&gt;</code></td><td>Merge branch into current</td></tr>
+    <tr><td><code>git rebase &lt;branch&gt;</code></td><td>Rebase current branch onto another</td></tr>
+    <tr><td><code>git log --oneline</code></td><td>View compact commit history</td></tr>
+    <tr><td><code>git diff</code></td><td>Show unstaged changes</td></tr>
+    <tr><td><code>git diff --staged</code></td><td>Show staged changes</td></tr>
+    <tr><td><code>git reset --soft HEAD~1</code></td><td>Undo last commit, keep changes staged</td></tr>
+    <tr><td><code>git reset --hard HEAD~1</code></td><td>Undo last commit, discard changes</td></tr>
+    <tr><td><code>git stash</code></td><td>Stash changes temporarily</td></tr>
+    <tr><td><code>git stash pop</code></td><td>Apply and remove stashed changes</td></tr>
+    <tr><td><code>git remote -v</code></td><td>Show remote repositories</td></tr>
+    <tr><td><code>git remote add &lt;name&gt; &lt;url&gt;</code></td><td>Add remote repository</td></tr>
+    <tr><td><code>git tag &lt;name&gt;</code></td><td>Create a tag</td></tr>
+    <tr><td><code>git cherry-pick &lt;commit&gt;</code></td><td>Apply specific commit</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Docker Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>docker ps</code></td><td>List running containers</td></tr>
+    <tr><td><code>docker ps -a</code></td><td>List all containers</td></tr>
+    <tr><td><code>docker images</code></td><td>List all images</td></tr>
+    <tr><td><code>docker pull &lt;image&gt;</code></td><td>Pull image from registry</td></tr>
+    <tr><td><code>docker build -t &lt;name&gt; .</code></td><td>Build image from Dockerfile</td></tr>
+    <tr><td><code>docker run &lt;image&gt;</code></td><td>Run a container</td></tr>
+    <tr><td><code>docker run -d &lt;image&gt;</code></td><td>Run container in background</td></tr>
+    <tr><td><code>docker run -p 80:80 &lt;image&gt;</code></td><td>Run with port mapping</td></tr>
+    <tr><td><code>docker run -v /host:/cont &lt;img&gt;</code></td><td>Run with volume mount</td></tr>
+    <tr><td><code>docker exec -it &lt;cont&gt; bash</code></td><td>Access container shell</td></tr>
+    <tr><td><code>docker stop &lt;container&gt;</code></td><td>Stop a container</td></tr>
+    <tr><td><code>docker start &lt;container&gt;</code></td><td>Start a container</td></tr>
+    <tr><td><code>docker rm &lt;container&gt;</code></td><td>Remove a container</td></tr>
+    <tr><td><code>docker rmi &lt;image&gt;</code></td><td>Remove an image</td></tr>
+    <tr><td><code>docker logs &lt;container&gt;</code></td><td>View container logs</td></tr>
+    <tr><td><code>docker logs -f &lt;container&gt;</code></td><td>Follow container logs</td></tr>
+    <tr><td><code>docker network ls</code></td><td>List networks</td></tr>
+    <tr><td><code>docker volume ls</code></td><td>List volumes</td></tr>
+    <tr><td><code>docker inspect &lt;container&gt;</code></td><td>Inspect container details</td></tr>
+    <tr><td><code>docker stats</code></td><td>View container resource usage</td></tr>
+    <tr><td><code>docker compose up -d</code></td><td>Start services in background</td></tr>
+    <tr><td><code>docker compose down</code></td><td>Stop and remove services</td></tr>
+    <tr><td><code>docker system prune -a</code></td><td>Remove unused data</td></tr>
+    <tr><td><code>docker login</code></td><td>Login to registry</td></tr>
+    <tr><td><code>docker push &lt;image&gt;</code></td><td>Push image to registry</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Kubernetes (kubectl) Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>kubectl get pods</code></td><td>List all pods</td></tr>
+    <tr><td><code>kubectl get pods -A</code></td><td>List pods in all namespaces</td></tr>
+    <tr><td><code>kubectl get nodes</code></td><td>List cluster nodes</td></tr>
+    <tr><td><code>kubectl get services</code></td><td>List services</td></tr>
+    <tr><td><code>kubectl get deployments</code></td><td>List deployments</td></tr>
+    <tr><td><code>kubectl describe pod &lt;pod&gt;</code></td><td>Show pod details</td></tr>
+    <tr><td><code>kubectl logs &lt;pod&gt;</code></td><td>View pod logs</td></tr>
+    <tr><td><code>kubectl logs -f &lt;pod&gt;</code></td><td>Follow pod logs</td></tr>
+    <tr><td><code>kubectl exec -it &lt;pod&gt; -- bash</code></td><td>Access pod shell</td></tr>
+    <tr><td><code>kubectl apply -f &lt;file&gt;</code></td><td>Apply configuration</td></tr>
+    <tr><td><code>kubectl delete -f &lt;file&gt;</code></td><td>Delete resources from file</td></tr>
+    <tr><td><code>kubectl delete pod &lt;pod&gt;</code></td><td>Delete a pod</td></tr>
+    <tr><td><code>kubectl scale --replicas=3 deploy/&lt;name&gt;</code></td><td>Scale deployment</td></tr>
+    <tr><td><code>kubectl rollout status deploy/&lt;name&gt;</code></td><td>Check rollout status</td></tr>
+    <tr><td><code>kubectl rollout undo deploy/&lt;name&gt;</code></td><td>Undo deployment rollout</td></tr>
+    <tr><td><code>kubectl port-forward &lt;pod&gt; 8080:80</code></td><td>Forward local port to pod</td></tr>
+    <tr><td><code>kubectl create namespace &lt;name&gt;</code></td><td>Create namespace</td></tr>
+    <tr><td><code>kubectl config get-contexts</code></td><td>List kubectl contexts</td></tr>
+    <tr><td><code>kubectl config use-context &lt;ctx&gt;</code></td><td>Switch context</td></tr>
+    <tr><td><code>kubectl top nodes</code></td><td>Show node resource usage</td></tr>
+    <tr><td><code>kubectl top pods</code></td><td>Show pod resource usage</td></tr>
+    <tr><td><code>kubectl get secrets</code></td><td>List secrets</td></tr>
+    <tr><td><code>kubectl get configmaps</code></td><td>List configmaps</td></tr>
+    <tr><td><code>kubectl edit deploy/&lt;name&gt;</code></td><td>Edit deployment live</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Linux/Shell Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>ls -la</code></td><td>List files with details</td></tr>
+    <tr><td><code>cd &lt;dir&gt;</code></td><td>Change directory</td></tr>
+    <tr><td><code>pwd</code></td><td>Print working directory</td></tr>
+    <tr><td><code>mkdir &lt;dir&gt;</code></td><td>Create directory</td></tr>
+    <tr><td><code>rm &lt;file&gt;</code></td><td>Remove file</td></tr>
+    <tr><td><code>rm -rf &lt;dir&gt;</code></td><td>Remove directory recursively</td></tr>
+    <tr><td><code>cp &lt;src&gt; &lt;dst&gt;</code></td><td>Copy files/directories</td></tr>
+    <tr><td><code>mv &lt;src&gt; &lt;dst&gt;</code></td><td>Move/rename files</td></tr>
+    <tr><td><code>cat &lt;file&gt;</code></td><td>Display file contents</td></tr>
+    <tr><td><code>less &lt;file&gt;</code></td><td>View file with paging</td></tr>
+    <tr><td><code>tail -f &lt;file&gt;</code></td><td>Follow file end in real-time</td></tr>
+    <tr><td><code>grep "text" &lt;file&gt;</code></td><td>Search text in file</td></tr>
+    <tr><td><code>grep -r "text" &lt;dir&gt;</code></td><td>Search recursively in directory</td></tr>
+    <tr><td><code>find &lt;dir&gt; -name "*.txt"</code></td><td>Find files by pattern</td></tr>
+    <tr><td><code>ps aux</code></td><td>List all processes</td></tr>
+    <tr><td><code>top</code> / <code>htop</code></td><td>Interactive process viewer</td></tr>
+    <tr><td><code>kill &lt;pid&gt;</code></td><td>Terminate process by PID</td></tr>
+    <tr><td><code>chmod 755 &lt;file&gt;</code></td><td>Change file permissions</td></tr>
+    <tr><td><code>chown user:group &lt;file&gt;</code></td><td>Change file owner</td></tr>
+    <tr><td><code>df -h</code></td><td>Show disk space usage</td></tr>
+    <tr><td><code>du -sh &lt;dir&gt;</code></td><td>Show directory size</td></tr>
+    <tr><td><code>free -h</code></td><td>Show memory usage</td></tr>
+    <tr><td><code>uname -a</code></td><td>Show system information</td></tr>
+    <tr><td><code>history</code></td><td>Show command history</td></tr>
+    <tr><td><code>Ctrl + C</code></td><td>Interrupt current process</td></tr>
+    <tr><td><code>Ctrl + Z</code></td><td>Suspend current process</td></tr>
+    <tr><td><code>Ctrl + R</code></td><td>Search command history</td></tr>
+    <tr><td><code>Ctrl + A</code></td><td>Move cursor to line start</td></tr>
+    <tr><td><code>Ctrl + E</code></td><td>Move cursor to line end</td></tr>
+    <tr><td><code>!!</code></td><td>Repeat last command</td></tr>
+    <tr><td><code>sudo !!</code></td><td>Repeat last command with sudo</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Networking Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>ping &lt;host&gt;</code></td><td>Test connectivity to host</td></tr>
+    <tr><td><code>curl &lt;url&gt;</code></td><td>Transfer data from/to server</td></tr>
+    <tr><td><code>curl -X POST &lt;url&gt;</code></td><td>Send POST request</td></tr>
+    <tr><td><code>wget &lt;url&gt;</code></td><td>Download file from internet</td></tr>
+    <tr><td><code>netstat -tuln</code></td><td>Show listening ports</td></tr>
+    <tr><td><code>ss -tuln</code></td><td>Modern alternative to netstat</td></tr>
+    <tr><td><code>lsof -i :8080</code></td><td>Find process using port</td></tr>
+    <tr><td><code>nslookup &lt;domain&gt;</code></td><td>Query DNS records</td></tr>
+    <tr><td><code>dig &lt;domain&gt;</code></td><td>DNS lookup utility</td></tr>
+    <tr><td><code>ifconfig</code> / <code>ip addr</code></td><td>Show network interfaces</td></tr>
+    <tr><td><code>iptables -L</code></td><td>List firewall rules</td></tr>
+    <tr><td><code>traceroute &lt;host&gt;</code></td><td>Trace network path</td></tr>
+    <tr><td><code>tcpdump -i eth0</code></td><td>Capture network packets</td></tr>
+</table>
+
+<h2>SSH Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>ssh user@host</code></td><td>Connect to remote host</td></tr>
+    <tr><td><code>ssh -p 2222 user@host</code></td><td>Connect on custom port</td></tr>
+    <tr><td><code>ssh-keygen -t rsa</code></td><td>Generate SSH key pair</td></tr>
+    <tr><td><code>ssh-copy-id user@host</code></td><td>Copy SSH key to remote</td></tr>
+    <tr><td><code>scp &lt;src&gt; user@host:&lt;dst&gt;</code></td><td>Copy file to remote</td></tr>
+    <tr><td><code>scp user@host:&lt;src&gt; &lt;dst&gt;</code></td><td>Copy file from remote</td></tr>
+    <tr><td><code>rsync -avz &lt;src&gt; &lt;dst&gt;</code></td><td>Sync files efficiently</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>CI/CD Tools</h2>
+
+<h3>Jenkins CLI</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>java -jar jenkins-cli.jar help</code></td><td>Show CLI help</td></tr>
+    <tr><td><code>jenkins-cli build &lt;job&gt;</code></td><td>Trigger build</td></tr>
+    <tr><td><code>jenkins-cli list-jobs</code></td><td>List all jobs</td></tr>
+</table>
+
+<h3>GitHub CLI (gh)</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>gh repo clone &lt;repo&gt;</code></td><td>Clone repository</td></tr>
+    <tr><td><code>gh pr create</code></td><td>Create pull request</td></tr>
+    <tr><td><code>gh pr list</code></td><td>List pull requests</td></tr>
+    <tr><td><code>gh issue create</code></td><td>Create issue</td></tr>
+    <tr><td><code>gh actions list</code></td><td>List workflow runs</td></tr>
+    <tr><td><code>gh secret set &lt;name&gt;</code></td><td>Set repository secret</td></tr>
+</table>
+
+<h3>GitLab CLI (glab)</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>glab repo clone &lt;repo&gt;</code></td><td>Clone repository</td></tr>
+    <tr><td><code>glab mr create</code></td><td>Create merge request</td></tr>
+    <tr><td><code>glab pipeline list</code></td><td>List pipelines</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Terraform Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>terraform init</code></td><td>Initialize working directory</td></tr>
+    <tr><td><code>terraform plan</code></td><td>Preview changes</td></tr>
+    <tr><td><code>terraform apply</code></td><td>Apply changes</td></tr>
+    <tr><td><code>terraform apply -auto-approve</code></td><td>Apply without prompt</td></tr>
+    <tr><td><code>terraform destroy</code></td><td>Destroy infrastructure</td></tr>
+    <tr><td><code>terraform show</code></td><td>Show current state</td></tr>
+    <tr><td><code>terraform state list</code></td><td>List resources in state</td></tr>
+    <tr><td><code>terraform fmt</code></td><td>Format configuration files</td></tr>
+    <tr><td><code>terraform validate</code></td><td>Validate configuration</td></tr>
+    <tr><td><code>terraform output</code></td><td>Show output values</td></tr>
+    <tr><td><code>terraform workspace list</code></td><td>List workspaces</td></tr>
+    <tr><td><code>terraform import</code></td><td>Import existing infrastructure</td></tr>
+</table>
+
+<h2>Ansible Commands</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>ansible all -m ping</code></td><td>Ping all hosts</td></tr>
+    <tr><td><code>ansible-playbook &lt;playbook&gt;.yml</code></td><td>Run playbook</td></tr>
+    <tr><td><code>ansible-inventory --list</code></td><td>Show inventory</td></tr>
+    <tr><td><code>ansible-vault create &lt;file&gt;</code></td><td>Create encrypted file</td></tr>
+    <tr><td><code>ansible-vault edit &lt;file&gt;</code></td><td>Edit encrypted file</td></tr>
+    <tr><td><code>ansible &lt;host&gt; -m setup</code></td><td>Gather facts about host</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Monitoring & Logging</h2>
+
+<h3>Prometheus</h3>
+<table>
+    <tr><th class="col-command">Query</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>up</code></td><td>Show targets status</td></tr>
+    <tr><td><code>rate(http_requests_total[5m])</code></td><td>HTTP request rate</td></tr>
+    <tr><td><code>node_cpu_seconds_total</code></td><td>CPU usage metric</td></tr>
+    <tr><td><code>node_memory_MemAvailable_bytes</code></td><td>Available memory</td></tr>
+</table>
+
+<h3>Grafana Shortcuts</h3>
+<table>
+    <tr><th class="col-command">Shortcut</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>Ctrl + S</code></td><td>Save dashboard</td></tr>
+    <tr><td><code>Ctrl + R</code></td><td>Refresh dashboard</td></tr>
+    <tr><td><code>V</code></td><td>Toggle graph tooltip</td></tr>
+    <tr><td><code>Esc</code></td><td>Exit current view</td></tr>
+</table>
+
+<h3>ELK/Elasticsearch</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>curl -X GET "localhost:9200/_cat/indices"</code></td><td>List indices</td></tr>
+    <tr><td><code>curl -X GET "localhost:9200/_cluster/health"</code></td><td>Cluster health</td></tr>
+    <tr><td><code>curl -X DELETE "localhost:9200/&lt;index&gt;"</code></td><td>Delete index</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Package Managers</h2>
+
+<h3>APT (Debian/Ubuntu)</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>sudo apt update</code></td><td>Update package list</td></tr>
+    <tr><td><code>sudo apt upgrade</code></td><td>Upgrade all packages</td></tr>
+    <tr><td><code>sudo apt install &lt;pkg&gt;</code></td><td>Install package</td></tr>
+    <tr><td><code>sudo apt remove &lt;pkg&gt;</code></td><td>Remove package</td></tr>
+    <tr><td><code>sudo apt search &lt;pkg&gt;</code></td><td>Search for package</td></tr>
+    <tr><td><code>apt list --installed</code></td><td>List installed packages</td></tr>
+</table>
+
+<h3>YUM/DNF (RHEL/CentOS)</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>sudo yum install &lt;pkg&gt;</code></td><td>Install package</td></tr>
+    <tr><td><code>sudo yum update</code></td><td>Update all packages</td></tr>
+    <tr><td><code>sudo yum remove &lt;pkg&gt;</code></td><td>Remove package</td></tr>
+    <tr><td><code>yum search &lt;pkg&gt;</code></td><td>Search for package</td></tr>
+    <tr><td><code>sudo dnf install &lt;pkg&gt;</code></td><td>Install with DNF</td></tr>
+</table>
+
+<h3>NPM (Node.js)</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>npm install</code></td><td>Install dependencies</td></tr>
+    <tr><td><code>npm install &lt;pkg&gt;</code></td><td>Install package</td></tr>
+    <tr><td><code>npm install -g &lt;pkg&gt;</code></td><td>Install globally</td></tr>
+    <tr><td><code>npm run &lt;script&gt;</code></td><td>Run npm script</td></tr>
+    <tr><td><code>npm update</code></td><td>Update packages</td></tr>
+    <tr><td><code>npm audit</code></td><td>Check for vulnerabilities</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Cloud CLIs</h2>
+
+<h3>AWS CLI</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>aws configure</code></td><td>Configure AWS credentials</td></tr>
+    <tr><td><code>aws s3 ls</code></td><td>List S3 buckets</td></tr>
+    <tr><td><code>aws s3 cp &lt;src&gt; &lt;dst&gt;</code></td><td>Copy to/from S3</td></tr>
+    <tr><td><code>aws ec2 describe-instances</code></td><td>List EC2 instances</td></tr>
+    <tr><td><code>aws lambda list-functions</code></td><td>List Lambda functions</td></tr>
+    <tr><td><code>aws cloudformation deploy</code></td><td>Deploy CloudFormation</td></tr>
+</table>
+
+<h3>Azure CLI</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>az login</code></td><td>Login to Azure</td></tr>
+    <tr><td><code>az vm list</code></td><td>List virtual machines</td></tr>
+    <tr><td><code>az group create</code></td><td>Create resource group</td></tr>
+    <tr><td><code>az webapp list</code></td><td>List web apps</td></tr>
+</table>
+
+<h3>Google Cloud (gcloud)</h3>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>gcloud auth login</code></td><td>Authenticate with GCP</td></tr>
+    <tr><td><code>gcloud compute instances list</code></td><td>List compute instances</td></tr>
+    <tr><td><code>gcloud app deploy</code></td><td>Deploy App Engine app</td></tr>
+    <tr><td><code>gcloud config set</code></td><td>Set configuration</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Vim/Nano Shortcuts</h2>
+
+<h3>Vim Essential Commands</h3>
+<table>
+    <tr><th class="col-command">Shortcut</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>i</code></td><td>Enter insert mode</td></tr>
+    <tr><td><code>Esc</code></td><td>Exit to normal mode</td></tr>
+    <tr><td><code>:w</code></td><td>Save file</td></tr>
+    <tr><td><code>:q</code></td><td>Quit</td></tr>
+    <tr><td><code>:wq</code> or <code>ZZ</code></td><td>Save and quit</td></tr>
+    <tr><td><code>:q!</code></td><td>Quit without saving</td></tr>
+    <tr><td><code>dd</code></td><td>Delete current line</td></tr>
+    <tr><td><code>yy</code></td><td>Copy current line</td></tr>
+    <tr><td><code>p</code></td><td>Paste after cursor</td></tr>
+    <tr><td><code>/text</code></td><td>Search forward</td></tr>
+    <tr><td><code>n</code></td><td>Next search result</td></tr>
+    <tr><td><code>u</code></td><td>Undo</td></tr>
+    <tr><td><code>Ctrl + r</code></td><td>Redo</td></tr>
+    <tr><td><code>gg</code></td><td>Go to first line</td></tr>
+    <tr><td><code>G</code></td><td>Go to last line</td></tr>
+    <tr><td><code>:set number</code></td><td>Show line numbers</td></tr>
+</table>
+
+<h3>Nano Shortcuts</h3>
+<table>
+    <tr><th class="col-command">Shortcut</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>Ctrl + O</code></td><td>Save file</td></tr>
+    <tr><td><code>Ctrl + X</code></td><td>Exit nano</td></tr>
+    <tr><td><code>Ctrl + K</code></td><td>Cut line</td></tr>
+    <tr><td><code>Ctrl + U</code></td><td>Paste line</td></tr>
+    <tr><td><code>Ctrl + W</code></td><td>Search text</td></tr>
+    <tr><td><code>Ctrl + \</code></td><td>Search and replace</td></tr>
+    <tr><td><code>Ctrl + G</code></td><td>Get help</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>System Administration</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>systemctl start &lt;service&gt;</code></td><td>Start systemd service</td></tr>
+    <tr><td><code>systemctl stop &lt;service&gt;</code></td><td>Stop systemd service</td></tr>
+    <tr><td><code>systemctl restart &lt;service&gt;</code></td><td>Restart service</td></tr>
+    <tr><td><code>systemctl status &lt;service&gt;</code></td><td>Check service status</td></tr>
+    <tr><td><code>systemctl enable &lt;service&gt;</code></td><td>Enable service at boot</td></tr>
+    <tr><td><code>journalctl -u &lt;service&gt;</code></td><td>View service logs</td></tr>
+    <tr><td><code>journalctl -f</code></td><td>Follow system logs</td></tr>
+    <tr><td><code>crontab -e</code></td><td>Edit cron jobs</td></tr>
+    <tr><td><code>crontab -l</code></td><td>List cron jobs</td></tr>
+    <tr><td><code>useradd &lt;user&gt;</code></td><td>Add user</td></tr>
+    <tr><td><code>usermod -aG &lt;group&gt; &lt;user&gt;</code></td><td>Add user to group</td></tr>
+    <tr><td><code>passwd &lt;user&gt;</code></td><td>Change user password</td></tr>
+    <tr><td><code>sudo &lt;command&gt;</code></td><td>Run as superuser</td></tr>
+    <tr><td><code>su - &lt;user&gt;</code></td><td>Switch user</td></tr>
+</table>
+
+<h2>Compression & Archives</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>tar -czvf archive.tar.gz &lt;dir&gt;</code></td><td>Create gzip tarball</td></tr>
+    <tr><td><code>tar -xzvf archive.tar.gz</code></td><td>Extract gzip tarball</td></tr>
+    <tr><td><code>tar -cjvf archive.tar.bz2 &lt;dir&gt;</code></td><td>Create bzip2 tarball</td></tr>
+    <tr><td><code>zip -r archive.zip &lt;dir&gt;</code></td><td>Create zip archive</td></tr>
+    <tr><td><code>unzip archive.zip</code></td><td>Extract zip archive</td></tr>
+    <tr><td><code>gzip &lt;file&gt;</code></td><td>Compress file with gzip</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section">
+<h2>Environment & Variables</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>echo $PATH</code></td><td>Show PATH variable</td></tr>
+    <tr><td><code>export VAR=value</code></td><td>Set environment variable</td></tr>
+    <tr><td><code>env</code></td><td>Show all environment variables</td></tr>
+    <tr><td><code>printenv</code></td><td>Print environment variables</td></tr>
+    <tr><td><code>source ~/.bashrc</code></td><td>Reload bash config</td></tr>
+    <tr><td><code>alias ll='ls -la'</code></td><td>Create command alias</td></tr>
+    <tr><td><code>unalias &lt;name&gt;</code></td><td>Remove alias</td></tr>
+</table>
+
+<h2>Performance & Debugging</h2>
+<table>
+    <tr><th class="col-command">Command</th><th class="col-desc">Description</th></tr>
+    <tr><td><code>strace &lt;command&gt;</code></td><td>Trace system calls</td></tr>
+    <tr><td><code>lsof</code></td><td>List open files</td></tr>
+    <tr><td><code>iotop</code></td><td>Monitor I/O usage</td></tr>
+    <tr><td><code>htop</code></td><td>Interactive process viewer</td></tr>
+    <tr><td><code>vmstat 1</code></td><td>Report virtual memory stats</td></tr>
+    <tr><td><code>iostat 1</code></td><td>Report CPU and I/O stats</td></tr>
+    <tr><td><code>sar -u 1 3</code></td><td>Report system activity</td></tr>
+    <tr><td><code>tcpdump -i any port 80</code></td><td>Capture HTTP traffic</td></tr>
+    <tr><td><code>netcat -l 8080</code></td><td>Listen on port 8080</td></tr>
+</table>
+
+<h2>Quick Reference - File Permissions</h2>
+<table>
+    <tr><th class="col-command">Permission</th><th class="col-desc">Value</th></tr>
+    <tr><td><code>rwx</code> (read, write, execute)</td><td>7</td></tr>
+    <tr><td><code>rw-</code> (read, write)</td><td>6</td></tr>
+    <tr><td><code>r-x</code> (read, execute)</td><td>5</td></tr>
+    <tr><td><code>r--</code> (read only)</td><td>4</td></tr>
+    <tr><td><code>-wx</code> (write, execute)</td><td>3</td></tr>
+    <tr><td><code>-w-</code> (write only)</td><td>2</td></tr>
+    <tr><td><code>--x</code> (execute only)</td><td>1</td></tr>
+    <tr><td><code>---</code> (none)</td><td>0</td></tr>
+    <tr><td><code>chmod 755 file</code></td><td>rwxr-xr-x (owner: all, others: rx)</td></tr>
+    <tr><td><code>chmod 644 file</code></td><td>rw-r--r-- (owner: rw, others: r)</td></tr>
+</table>
+</div>
+
+<div style="text-align: center; margin-top: 30px; font-size: 8pt; color: #666;">
+    DevOps Cheatsheet - Generated on 2026-04-28
+</div>
+
+</body>
+</html>
